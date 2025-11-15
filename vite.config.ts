@@ -6,10 +6,6 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "");
 
   return {
-    server: {
-      port: 3000,
-      host: "0.0.0.0",
-    },
     plugins: [react()],
     define: {
       "process.env.API_KEY": JSON.stringify(env.GEMINI_API_KEY),
@@ -22,6 +18,9 @@ export default defineConfig(({ mode }) => {
         react: path.resolve(__dirname, "node_modules/react"),
         "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
       },
+    },
+    preview: {
+      allowedHosts: ["sugamgelal.com.np"],
     },
   };
 });
